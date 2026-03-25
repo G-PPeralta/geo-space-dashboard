@@ -1,27 +1,7 @@
-import { useState } from 'react'
-import './App.css'
+import MapView from "./components/Map/MapView";
 
-function App() {
-  const [count, setCount] = useState(0)
+const App = () => {
+  return <MapView />;
+};
 
-  return (
-    <>
-      <div>
-        <h1>Geospatial Map Dashboard</h1>
-        <div className="card">
-          <button onClick={() => setCount((count) => count + 1)}>
-            count is {count}
-          </button>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test HMR
-          </p>
-        </div>
-        <p className="read-the-docs">
-          React + TypeScript + Vite + React Leaflet + MUI
-        </p>
-      </div>
-    </>
-  )
-}
-
-export default App
+export default App;
