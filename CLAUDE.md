@@ -4,7 +4,35 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-React-based geospatial map dashboard. The project is in early stages — no source code has been written yet.
+React + TypeScript geospatial logistics dashboard. Interactive map with markers (warehouses, vehicles, pickups) and polygons (delivery zones, restricted areas) loaded from a mock Express API as GeoJSON. Centered on São Paulo, Brazil.
+
+## Commands
+
+### Frontend
+- `npm install` — install frontend dependencies
+- `npm run dev` — start Vite dev server (port 5173)
+- `npm run build` — production build (`tsc -b && vite build`)
+- `npx tsc --noEmit` — type check without building
+
+### Backend (from server/)
+- `cd server && npm install` — install backend dependencies
+- `cd server && npm run dev` — start Express mock API (port 3001, tsx watch)
+
+### Both
+Start backend first, then frontend. Frontend fetches from `http://localhost:3001/api`.
+
+## Architecture
+
+- **Frontend:** React 18, Vite, React Leaflet v4, MUI v5, Axios
+- **Backend:** Express v4 in `server/` subfolder (separate package.json), serves static GeoJSON
+- **State:** All state in `Dashboard` component, passed down via props (no Redux)
+- **Layout:** Fixed 320px left sidebar + map filling remaining space
+- **Types:** Use `type` not `interface` — project convention. GeoJSON types in `src/types/geojson.ts`
+
+### API Endpoints
+- `GET /api/markers` — GeoJSON FeatureCollection of Points
+- `GET /api/polygons` — GeoJSON FeatureCollection of Polygons
+- `GET /api/all-geojson` — combined FeatureCollection
 
 ## Agent Workflow
 
