@@ -1,7 +1,7 @@
-import MapView from "./components/Map/MapView";
+import Dashboard from "./pages/Dashboard";
 
 const App = () => {
-  return <MapView />;
+  return <Dashboard />;
 };
 
 export default App;
